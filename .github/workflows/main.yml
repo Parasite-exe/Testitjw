@@ -1,0 +1,34 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract QuickDrop_v1_9.zip
+        run: unzip -o QuickDrop_v1_9.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: "8.5"
+      - name: Copy the web files and server.py into the app
+        run: python QuickDrop/android/sync_assets.py
+      - name: Build the APK
+        working-directory: QuickDrop/android
+        run: gradle :app:assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QuickDrop-apk
+          path: QuickDrop/android/app/build/outputs/apk/debug/*.apk
