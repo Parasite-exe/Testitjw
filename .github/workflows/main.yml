@@ -11,8 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract QuickDrop_v1_24.zip
-        run: unzip -o QuickDrop_v1_24.zip
+      - name: Extract QuickDrop_v1_25.zip
+        run: unzip -o QuickDrop_v1_25.zip
       - name: Fix Chaquopy supported ABIs
         run: |
           python3 -c '
